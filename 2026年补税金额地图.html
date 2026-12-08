@@ -5,28 +5,28 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>2026年A股补税金额地图</title>
 <style>
-body { font-family: -apple-system,'PingFang SC','Microsoft YaHei',sans-serif; background:#0f1923; color:#e0e0e0; margin:0; padding:0; }
-.header { text-align:center; padding:20px; background:linear-gradient(135deg,#1a2735,#0d1b2a); }
-.header h1 { margin:0; font-size:22px; color:#fff; }
-.header p { margin:6px 0 0; font-size:13px; color:#8899aa; }
+body { font-family: -apple-system,'PingFang SC','Microsoft YaHei',sans-serif; background:#ffffff; color:#1a1a1a; margin:0; padding:0; }
+.header { text-align:center; padding:20px; background:#ffffff; border-bottom:4px solid #E87511; }
+.header h1 { margin:0; font-size:22px; color:#1a1a1a; }
+.header p { margin:6px 0 0; font-size:13px; color:#595959; }
 .stats { display:flex; justify-content:center; gap:40px; margin:18px 0; flex-wrap:wrap; }
 .stat { text-align:center; }
-.stat-value { font-size:28px; font-weight:800; color:#ff6b6b; }
-.stat-label { font-size:12px; color:#8899aa; }
+.stat-value { font-size:28px; font-weight:800; color:#E87511; }
+.stat-label { font-size:12px; color:#595959; }
 #chart { width:100%; height:80vh; min-height:500px; }
-.footer { text-align:center; font-size:11px; color:#667; padding:15px; }
+.footer { text-align:center; font-size:11px; color:#6e6e6e; padding:15px; }
 </style>
 </head>
 <body>
 <div class="header">
     <h1>🗺 2026年A股上市公司补税金额地图</h1>
-    <p>数据范围：2026年1-8月 · 98家上市公司 · 涉及20个省市</p>
+    <p>数据范围：2026年1-12月 · 148家上市公司 · 涉及27个省市</p>
 </div>
 
 <div class="stats">
-    <div class="stat"><div class="stat-value">98</div><div class="stat-label">补税公司数</div></div>
-    <div class="stat"><div class="stat-value">85.6亿</div><div class="stat-label">补税总额</div></div>
-    <div class="stat"><div class="stat-value">20</div><div class="stat-label">涉及省市</div></div>
+    <div class="stat"><div class="stat-value">138</div><div class="stat-label">补税公司数</div></div>
+    <div class="stat"><div class="stat-value">121.0亿</div><div class="stat-label">补税总额</div></div>
+    <div class="stat"><div class="stat-value">27</div><div class="stat-label">涉及省市</div></div>
 </div>
 
 <div id="chart"></div>
@@ -85,11 +85,11 @@ var chinaMapGeo = {"type":"FeatureCollection","features":[{"type":"Feature","pro
 echarts.registerMap('china', chinaMapGeo);
 
 var chart = echarts.init(document.getElementById('chart'));
-var mapData = [{"name": "湖南省", "value": 17.80}, {"name": "黑龙江省", "value": 14.54}, {"name": "北京市", "value": 8.14}, {"name": "广东省", "value": 7.64}, {"name": "江苏省", "value": 6.70}, {"name": "内蒙古自治区", "value": 6.17}, {"name": "云南省", "value": 5.88}, {"name": "新疆维吾尔自治区", "value": 3.44}, {"name": "山东省", "value": 3.43}, {"name": "四川省", "value": 3.41}, {"name": "安徽省", "value": 3.01}, {"name": "浙江省", "value": 1.98}, {"name": "贵州省", "value": 1.92}, {"name": "福建省", "value": 1.85}, {"name": "重庆市", "value": 1.68}, {"name": "甘肃省", "value": 1.18}, {"name": "上海市", "value": 0.91}, {"name": "湖北省", "value": 0.55}, {"name": "广西壮族自治区", "value": 0.27}, {"name": "天津市", "value": 0.22}, {"name": "河北省", "value": 0.07}, {"name": "江西省", "value": 0.03}];
-var countData = {"山东省": 5, "北京市": 9, "广东省": 16, "湖南省": 5, "江苏省": 14, "安徽省": 6, "湖北省": 4, "新疆维吾尔自治区": 2, "重庆市": 4, "贵州省": 4, "甘肃省": 2, "上海市": 4, "浙江省": 10, "天津市": 2, "黑龙江省": 2, "云南省": 3, "江西省": 1, "内蒙古自治区": 2, "四川省": 3, "福建省": 5, "河北省": 1, "广西壮族自治区": 1};
+var mapData = [{"name": "内蒙古自治区", "value": 21.27}, {"name": "湖南省", "value": 17.8}, {"name": "黑龙江省", "value": 14.54}, {"name": "北京市", "value": 9.97}, {"name": "云南省", "value": 8.53}, {"name": "广东省", "value": 7.95}, {"name": "江苏省", "value": 6.86}, {"name": "山东省", "value": 4.19}, {"name": "福建省", "value": 4.18}, {"name": "四川省", "value": 4.07}, {"name": "新疆维吾尔自治区", "value": 3.47}, {"name": "河南省", "value": 3.35}, {"name": "安徽省", "value": 3.01}, {"name": "浙江省", "value": 2.39}, {"name": "贵州省", "value": 1.95}, {"name": "重庆市", "value": 1.68}, {"name": "江西省", "value": 1.67}, {"name": "海南省", "value": 1.24}, {"name": "甘肃省", "value": 1.18}, {"name": "广西壮族自治区", "value": 1.1}, {"name": "山西省", "value": 1.04}, {"name": "上海市", "value": 1.02}, {"name": "湖北省", "value": 0.92}, {"name": "陕西省", "value": 0.23}, {"name": "天津市", "value": 0.22}, {"name": "河北省", "value": 0.14}, {"name": "辽宁省", "value": 0.13}];
+var countData = {"内蒙古自治区": 4, "湖南省": 5, "黑龙江省": 2, "北京市": 16, "云南省": 4, "广东省": 18, "江苏省": 16, "山东省": 6, "福建省": 8, "四川省": 7, "新疆维吾尔自治区": 3, "河南省": 1, "安徽省": 6, "浙江省": 15, "贵州省": 5, "重庆市": 4, "江西省": 4, "海南省": 1, "甘肃省": 2, "广西壮族自治区": 2, "山西省": 1, "上海市": 6, "湖北省": 5, "陕西省": 2, "天津市": 2, "河北省": 2, "辽宁省": 2};
 
 var option = {
-    title: { text: '各省市补税金额（亿元）', left: 'center', top: 10, textStyle: { color: '#e0e0e0', fontSize: 15 } },
+    title: { text: '各省市补税金额（亿元）', left: 'center', top: 10, textStyle: { color: '#1a1a1a', fontSize: 15 } },
     tooltip: {
         trigger: 'item',
         formatter: function(params) {
@@ -99,8 +99,8 @@ var option = {
     },
     visualMap: {
         min: 0, max: 20, left: 'left', top: 'bottom', text: ['高', '低'], calculable: true,
-        inRange: { color: ['#e0f3ff', '#4fc3f7', '#ffb74d', '#ff6b6b', '#c62828'] },
-        textStyle: { color: '#e0e0e0' }
+        inRange: { color: ['#fdf3ea', '#E87511', '#C0392B', '#7a2e0d', '#4a1c08'] },
+        textStyle: { color: '#1a1a1a' }
     },
     series: [{
         name: '补税金额', type: 'map', map: 'china', roam: true,

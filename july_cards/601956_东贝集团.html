@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+* { margin:0; padding:0; box-sizing:border-box; }
+body { 
+    font-family: -apple-system, 'PingFang SC', 'Microsoft YaHei', sans-serif;
+    background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
+    color: #e0e0e0; width: 480px; padding: 24px;
+}
+.card {
+    background: rgba(255,255,255,0.06);
+    border: 1px solid rgba(255,255,255,0.1);
+    border-radius: 16px; padding: 24px; margin-bottom: 16px;
+    backdrop-filter: blur(10px);
+}
+.badge {
+    display: inline-block; padding: 4px 10px; border-radius: 20px;
+    font-size: 12px; font-weight: 600;
+}
+.badge-red { background: rgba(255,67,67,0.2); color: #ff4343; }
+.badge-orange { background: rgba(255,152,0,0.2); color: #ff9800; }
+.badge-blue { background: rgba(33,150,243,0.2); color: #2196f3; }
+.header { text-align: center; margin-bottom: 20px; }
+.title { font-size: 24px; font-weight: 700; color: #fff; margin-bottom: 4px; }
+.subtitle { font-size: 13px; color: #999; }
+.amount-box {
+    background: rgba(255,67,67,0.1); border: 1px solid rgba(255,67,67,0.3);
+    border-radius: 12px; padding: 16px; text-align: center; margin-bottom: 16px;
+}
+.amount-value { font-size: 36px; font-weight: 800; color: #ff6b6b; }
+.amount-unit { font-size: 14px; color: #ccc; }
+.row { display: flex; gap: 12px; margin-bottom: 12px; }
+.col { flex: 1; background: rgba(255,255,255,0.04); border-radius: 10px; padding: 12px; }
+.label { font-size: 11px; color: #888; margin-bottom: 4px; text-transform: uppercase; letter-spacing: 0.5px; }
+.value { font-size: 14px; color: #e0e0e0; line-height: 1.4; }
+.section-title { font-size: 16px; font-weight: 700; color: #4fc3f7; margin: 16px 0 8px; }
+.section-text { font-size: 13px; color: #bbb; line-height: 1.6; margin-bottom: 12px; }
+.divider { height: 1px; background: rgba(255,255,255,0.08); margin: 16px 0; }
+.footer { text-align: center; font-size: 10px; color: #666; margin-top: 12px; }
+.highlight { color: #ff6b6b; font-weight: 600; }
+.highlight-blue { color: #4fc3f7; font-weight: 600; }
+</style>
+</head>
+<body>
+
+<div class="header">
+    <div class="title">东贝集团</div>
+    <div class="subtitle">601956 · 东贝集团（湖北东贝机电集团股份有限公司）</div>
+</div>
+
+<div class="amount-box">
+    <div class="amount-value">3,580</div>
+    <div class="amount-unit">万元（0.36亿元）</div>
+</div>
+
+<div class="row">
+    <div class="col">
+        <div class="label">📅 公告日期</div>
+        <div class="value">2026年7月10日</div>
+    </div>
+    <div class="col">
+        <div class="label">📊 金额级别</div>
+        <div class="value"><span class="badge badge-orange">千万级</span></div>
+    </div>
+</div>
+
+<div class="row">
+    <div class="col">
+        <div class="label">🏛 涉及主体</div>
+        <div class="value">全资子公司
+东贝铸造</div>
+    </div>
+    <div class="col">
+        <div class="label">💰 税种</div>
+        <div class="value">增值税等</div>
+    </div>
+</div>
+
+<div class="divider"></div>
+
+<div class="section-title">📌 补税原因分析</div>
+<div class="section-text">子公司根据税务部门要求开展涉税事项自查，发现增值税等税种申报存在差异。</div>
+
+<div class="section-title">💼 财务影响</div>
+<div class="section-text">补缴税款2,818万元+滞纳金761万元，合计3,580万元。已全额缴纳，计入2026年当期损益。公司2025年归母净利润仅1.8亿元，补税影响显著。</div>
+
+<div class="divider"></div>
+
+<div class="section-title">📊 2026年补税全景</div>
+<div class="section-text">2026年上半年A股市场迎来“补税风暴”，截至7月15日，已有<span class="highlight-blue">92</span>家公司发布补税公告，涉及总金额约<span class="highlight-blue">83.3亿元</span>。
+
+主要原因包括：税收优惠政策适用不合规（约40%）、汇算清缴/政策调整（约20%）、金税四期大数据监管下历史问题被追溯（约30%）、其他税务合规问题（约10%）。
+
+7月补税呈加速趋势，单月已有12家公司公告，涉及金额约7.9亿元。其中包钢股份(3.21亿)、苏豪汇鸿(2.26亿)金额较大。</div>
+
+<div class="footer">
+    数据来源：巨潮资讯网 / 东方财富网 · 统计时间：2026年1-7月<br>
+    仅供参考，不构成投资建议
+</div>
+
+</body>
+</html>
