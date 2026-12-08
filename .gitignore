@@ -1,0 +1,6 @@
+.DS_Store
+.Rhistory
+.cowork-temp/
+.workbuddy-ai/
+__pycache__/
+*.pyc
