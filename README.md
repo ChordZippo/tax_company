@@ -10,6 +10,7 @@
 | 📅 **2026年仪表盘** | [补税公告可视化.html](https://chordzippo.github.io/tax_company/补税公告可视化.html) | 2026年1-9月，141家公司，~121亿元 |
 | 📅 **2025年** | [补税公告可视化_2025.html](https://chordzippo.github.io/tax_company/补税公告可视化_2025.html) | 2025年全年，73家公司，~20亿元 |
 | 🗺 **补税金额地图** | [2026年补税金额地图.html](https://chordzippo.github.io/tax_company/2026年补税金额地图.html) | 各省市补税金额可视化（自包含） |
+| 📄 **25 vs 26 对比报告** | [2025vs2026_补税对比报告.html](https://chordzippo.github.io/tax_company/2025vs2026_补税对比报告.html) | 两年补税总量、节奏、结构、地域全维度对比 |
 
 ## 📁 项目结构
 
