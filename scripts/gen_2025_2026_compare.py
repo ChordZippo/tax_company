@@ -176,7 +176,7 @@ def top_chart():
         if i == 9:
             yline = yy + bh + gap / 2
             parts.append(f'<line x1="{L-70}" y1="{yline:.1f}" x2="{W-R}" y2="{yline:.1f}" stroke="#CFCFCF" stroke-dasharray="4 4"/>')
-            parts.append(f'<text x="{W-R}" y="{yline-4:.1f}" text-anchor="end" font-size="10" fill="#AAA">上方为 2026 年 TOP10 ／ 下方为 2025 年 TOP3（对照）</text>')
+            parts.append(f'<text x="{W-R}" y="{yline-4:.1f}" text-anchor="end" font-size="10" fill="#AAA">上面是 2026 年的前十笔，下面是 2025 年的前三笔</text>')
     parts.append('</svg>')
     return ''.join(parts)
 
@@ -204,8 +204,8 @@ def prov_chart():
 # ---------------- 文本块 ----------------
 kpi = f"""
 <div class="kpi-row">
-  <div class="kpi"><div class="num">{S26['total']:.2f}<span class="u">亿</span></div><div class="lbl">2026补税总额<br><s>2025：{S25['total']:.2f}亿</s></div></div>
-  <div class="kpi"><div class="num">{S26['cos']}<span class="u">家</span></div><div class="lbl">2026公告公司<br><s>2025：{S25['cos']}家</s></div></div>
+  <div class="kpi"><div class="num">{S26['total']:.2f}<span class="u">亿</span></div><div class="lbl">2026 年补税总额<br><s>2025：{S25['total']:.2f}亿</s></div></div>
+  <div class="kpi"><div class="num">{S26['cos']}<span class="u">家</span></div><div class="lbl">2026 年公告公司<br><s>2025：{S25['cos']}家</s></div></div>
   <div class="kpi"><div class="num">{yi26}<span class="u">家</span></div><div class="lbl">亿元级公司<br><s>2025：{yi25}家</s></div></div>
   <div class="kpi"><div class="num">{top26[0]['amt']/1e4:.2f}<span class="u">亿</span></div><div class="lbl">最大单笔（{top26[0]['name']}）<br><s>2025：{top25[0]['amt']/1e4:.2f}亿</s></div></div>
 </div>
@@ -216,19 +216,19 @@ html = f"""<!DOCTYPE html>
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>2025 vs 2026 A股上市公司补税对比报告</title>
-<meta name="description" content="2025年A股73条补税公告、19.72亿元；2026年截至12月8日152条、124.10亿元，总额增长6.3倍。">
+<title>2025 与 2026 年 A 股上市公司补税公告对照</title>
+<meta name="description" content="2025 年全年 73 条补税公告、19.72 亿元；2026 年截至 12 月 8 日 152 条、124.10 亿元。">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="A股上市公司补税观察">
-<meta property="og:title" content="2025 vs 2026 A股补税对比：一年翻了6.3倍">
-<meta property="og:description" content="2025年19.72亿，2026年124.10亿。公司数72→149，亿元级3→27家，最大单笔14.1亿。">
+<meta property="og:title" content="A 股补税一年翻了 6.3 倍，2025 与 2026 年公告对照">
+<meta property="og:description" content="2025 年全年 19.72 亿元，2026 年截至 12 月 8 日 124.10 亿元。公告公司从 72 家增至 149 家，亿元级从 3 家增至 27 家。">
 <meta property="og:image" content="https://chordzippo.github.io/tax_company/og_2025_2026.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:url" content="https://chordzippo.github.io/tax_company/2025vs2026_%E8%A1%A5%E7%A8%8E%E5%AF%B9%E6%AF%94%E6%8A%A5%E5%91%8A.html">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="2025 vs 2026 A股补税对比：一年翻了6.3倍">
-<meta name="twitter:description" content="2025年19.72亿，2026年124.10亿。公司数72→149，亿元级3→27家，最大单笔14.1亿。">
+<meta name="twitter:title" content="A 股补税一年翻了 6.3 倍，2025 与 2026 年公告对照">
+<meta name="twitter:description" content="2025 年全年 19.72 亿元，2026 年截至 12 月 8 日 124.10 亿元。公告公司从 72 家增至 149 家，亿元级从 3 家增至 27 家。">
 <meta name="twitter:image" content="https://chordzippo.github.io/tax_company/og_2025_2026.png">
 <style>
   :root {{ --navy:#1A1A1A; --blue:#595959; --gold:#E87511; --light:#F7F7F7; --gray:#6E6E6E; --border:#E0E0E0; }}
@@ -279,69 +279,69 @@ html = f"""<!DOCTYPE html>
 
 <div class="cover">
   <div class="tag">A 股上市公司补税观察 · 年度对比</div>
-  <h1>2025 vs 2026 补税对比报告</h1>
-  <div class="sub">一年之间，从个案偶发到系统性暴露</div>
+  <h1>2025 与 2026 补税公告对比</h1>
+  <div class="sub">把两年的公告清单放在一起，逐项对照</div>
   {kpi}
 </div>
 
 <div class="container">
 
-  <h2>一、总量一年翻了 {S26['total']/S25['total']:.1f} 倍</h2>
+  <h2>一、去年一整年 19.72 亿，今年还没过完就 124.10 亿</h2>
   <p class="lead">
-    2025 年全年，A 股共 <b>{S25['cos']} 家</b>上市公司披露补税公告 <b>{S25['rows']} 条</b>，合计补税 <b>{S25['total']:.2f} 亿元</b>；
-    2026 年截至 12 月 8 日，已有 <b>{S26['cos']} 家</b>公司披露 <b>{S26['rows']} 条</b>，合计 <b>{S26['total']:.2f} 亿元</b>。
-    公司数量翻倍，金额增长 <b>{S26['total']/S25['total']:.1f} 倍</b>——金额增速远超数量增速，说明变化不只是"更多公司被查"，
-    更是"单笔金额量级整体上移"。
+    2025 年全年，A 股有 {S25['cos']} 家公司披露了 {S25['rows']} 条补税公告，合计 <b>{S25['total']:.2f} 亿元</b>。
+    2026 年截至 12 月 8 日，同样口径下是 {S26['cos']} 家、{S26['rows']} 条、<b>{S26['total']:.2f} 亿元</b>。
+    公司数翻了一倍，金额翻了 {S26['total']/S25['total']:.1f} 倍。被查的公司确实变多了，但更明显的变化是每一笔都变重了。
   </p>
 
   <table>
-    <tr><th>对比维度</th><th class="n">2025 年（全年）</th><th class="n">2026 年（至 12/8）</th><th class="n">变化</th><th>含义</th></tr>
-    <tr><td>公告条数</td><td class="n">{S25['rows']}</td><td class="n hi">{S26['rows']}</td><td class="n up">{pct(S26['rows'],S25['rows'])}</td><td>披露密度翻倍</td></tr>
-    <tr><td>涉及公司数</td><td class="n">{S25['cos']}</td><td class="n hi">{S26['cos']}</td><td class="n up">{pct(S26['cos'],S25['cos'])}</td><td>覆盖面显著扩大</td></tr>
-    <tr><td>补税总额</td><td class="n">{S25['total']:.2f} 亿</td><td class="n hi">{S26['total']:.2f} 亿</td><td class="n up">{pct(S26['total'],S25['total'])}</td><td>量级跃升</td></tr>
-    <tr><td>平均单笔</td><td class="n">{S25['avg']:,.0f} 万</td><td class="n hi">{S26['avg']:,.0f} 万</td><td class="n up">{pct(S26['avg'],S25['avg'])}</td><td>单案金额变重</td></tr>
-    <tr><td>中位数单笔</td><td class="n">{S25['med']:,.0f} 万</td><td class="n hi">{S26['med']:,.0f} 万</td><td class="n up">{pct(S26['med'],S25['med'])}</td><td>"典型案件"抬升 2.5 倍</td></tr>
-    <tr><td>亿元级（≥1亿）</td><td class="n">{yi25} 家</td><td class="n hi">{yi26} 家</td><td class="n up">{yi26/yi25:.1f}×</td><td>大额案件成批出现</td></tr>
-    <tr><td>千万级以上占比</td><td class="n">{qian_up_25/S25['n']*100:.0f}%</td><td class="n hi">{qian_up_26/S26['n']*100:.0f}%</td><td class="n up">+{(qian_up_26/S26['n']-qian_up_25/S25['n'])*100:.0f}pp</td><td>小额案不再占绝对多数</td></tr>
-    <tr><td>最大单笔</td><td class="n">{top25[0]['name']} {top25[0]['amt']/1e4:.2f} 亿</td><td class="n hi">{top26[0]['name']} {top26[0]['amt']/1e4:.2f} 亿</td><td class="n up">{pct(top26[0]['amt'],top25[0]['amt'])}</td><td>天花板被打破</td></tr>
+    <tr><th>对比维度</th><th class="n">2025 年（全年）</th><th class="n">2026 年（至 12/8）</th><th class="n">变化</th><th>怎么看</th></tr>
+    <tr><td>公告条数</td><td class="n">{S25['rows']}</td><td class="n hi">{S26['rows']}</td><td class="n up">{pct(S26['rows'],S25['rows'])}</td><td>平均两天半一条</td></tr>
+    <tr><td>涉及公司数</td><td class="n">{S25['cos']}</td><td class="n hi">{S26['cos']}</td><td class="n up">{pct(S26['cos'],S25['cos'])}</td><td>约占 A 股全部公司的 3%</td></tr>
+    <tr><td>补税总额</td><td class="n">{S25['total']:.2f} 亿</td><td class="n hi">{S26['total']:.2f} 亿</td><td class="n up">{pct(S26['total'],S25['total'])}</td><td>多出来 {S26['total']-S25['total']:.1f} 亿</td></tr>
+    <tr><td>平均单笔</td><td class="n">{S25['avg']:,.0f} 万</td><td class="n hi">{S26['avg']:,.0f} 万</td><td class="n up">{pct(S26['avg'],S25['avg'])}</td><td>一笔顶过去三笔</td></tr>
+    <tr><td>中位数单笔</td><td class="n">{S25['med']:,.0f} 万</td><td class="n hi">{S26['med']:,.0f} 万</td><td class="n up">{pct(S26['med'],S25['med'])}</td><td>中间那笔从六百万到两千万</td></tr>
+    <tr><td>亿元级（≥1亿）</td><td class="n">{yi25} 家</td><td class="n hi">{yi26} 家</td><td class="n up">{yi26/yi25:.1f}×</td><td>多了 {yi26-yi25} 家</td></tr>
+    <tr><td>千万级以上占比</td><td class="n">{qian_up_25/S25['n']*100:.0f}%</td><td class="n hi">{qian_up_26/S26['n']*100:.0f}%</td><td class="n up">+{(qian_up_26/S26['n']-qian_up_25/S25['n'])*100:.0f}pp</td><td>小额案子从绝对多数变成三分之一</td></tr>
+    <tr><td>最大单笔</td><td class="n">{top25[0]['name']} {top25[0]['amt']/1e4:.2f} 亿</td><td class="n hi">{top26[0]['name']} {top26[0]['amt']/1e4:.2f} 亿</td><td class="n up">{pct(top26[0]['amt'],top25[0]['amt'])}</td><td>纪录接近翻倍</td></tr>
   </table>
-  <p class="cap" style="text-align:left">注：金额均为"补缴税款"口径，未含滞纳金与罚款（个别案例备注中另含罚款）。2026 年含 3 条零金额公告（无需补缴／非补缴性质），已从有效笔数中剔除。</p>
+  <p class="cap" style="text-align:left">注：金额按公告披露的补缴税款计，未含滞纳金和罚款（个别案例在备注里另有说明）。2026 年有 3 条零金额公告，不计入有效笔数。</p>
 
   <div class="insight">
-    <div class="ins-t">一年之间，补税从零星个案变成了普遍现象</div>
-    2025 年更像"零星个案年"，2026 年则是"系统性暴露年"。同样的一年时间，补税总额从 {S25['total']:.2f} 亿增至 {S26['total']:.2f} 亿，
-    增量 {S26['total']-S25['total']:.1f} 亿元中，仅前 10 大案件就贡献了 {S26['top10']:.1f} 亿（占 {S26['top10']/S26['total']*100:.0f}%），
-    说明这轮补税潮是"大案驱动"，而非"小额案件堆积"。
+    <div class="ins-t">多出来的钱，主要来自少数几笔</div>
+    增量 {S26['total']-S25['total']:.0f} 亿元里，前十大案件占了 {S26['top10']:.1f} 亿，接近六成。
+    换句话说，今年的增长不是一堆小案子慢慢堆出来的，而是几笔大案直接把盘子撑大了。
+    这个区别值得留意：小案子可以解释成个别公司运气不好，大案子通常意味着某类业务的做法本身有问题。
   </div>
 
-  <h2>二、2025 靠年底冲刺，2026 全年都在高位</h2>
+  <h2>二、去年的钱堆在年底，今年摊到了全年</h2>
   <p class="lead">
-    两年最直观的差异不在总量，而在<b>分布形态</b>。2025 年的公告高度集中在 10–12 月（占全年 {(S25['bym'][10]+S25['bym'][11]+S25['bym'][12])/1e4/S25['total']*100:.0f}%），
-    带有明显的"年末集中披露"特征；2026 年则是 1 月起步、4 月起加速、6 月冲顶，之后每个月都维持在 7 亿元以上的高位。
+    比起总量，两年的差别更明显地体现在钱是什么时候进来的。2025 年有 {(S25['bym'][10]+S25['bym'][11]+S25['bym'][12])/1e4/S25['total']*100:.0f}% 的补税发生在 10 到 12 月，
+    前九个月几乎是空的。2026 年从 1 月就有，4 月开始加速，6 月冲到 {S26['bym'][6]/1e4:.2f} 亿，之后每个月都还维持在 7 亿元以上。
   </p>
-  <div class="card">{monthly_chart()}<div class="cap">图 1｜2025 vs 2026 月度补税金额对比（亿元）· 2026 年 12 月为截至 12 月 8 日的部分月份</div></div>
+  <div class="card">{monthly_chart()}<div class="cap">图 1｜2025 与 2026 年月度补税金额对照（亿元）。2026 年 12 月只统计到 12 月 8 日</div></div>
 
   <div class="grid2">
     <div class="mini"><div class="t">上半年（1–6 月）</div>
       <div class="v" style="color:#C25E08">{h1_26:.2f} 亿</div>
-      <div class="d">2025 年同期仅 {h1_25:.2f} 亿，同比增长 <b>{h1_26/h1_25:.0f} 倍</b>。5 月底企业所得税汇算清缴结束，6 月单月即达 {S26['bym'][6]/1e4:.2f} 亿。</div></div>
+      <div class="d">2025 年同期只有 {h1_25:.2f} 亿。5 月底企业所得税汇算清缴结束，6 月单月就到了 {S26['bym'][6]/1e4:.2f} 亿，是全年最高的一月。</div></div>
     <div class="mini"><div class="t">下半年（7–12 月）</div>
       <div class="v">{h2_26:.2f} 亿</div>
-      <div class="d">2025 年同期 {h2_25:.2f} 亿，增长 {h2_26/h2_25:.1f} 倍。2026 下半年不再依赖 12 月单月冲量，7–11 月月均 {(h2_26-0.18)/5:.1f} 亿。</div></div>
+      <div class="d">2025 年同期 {h2_25:.2f} 亿。今年的下半年不靠 12 月一个月撑，7 到 11 月平均每月 {(h2_26-0.18)/5:.1f} 亿。</div></div>
   </div>
 
   <div class="insight">
-    <div class="ins-t">压力不再堆在年底，而是摊平到了每个月</div>
-    节奏从"脉冲式"变为"常态化"。2025 年 12 月单月 {S25['bym'][12]/1e4:.2f} 亿、{S25['cm'][12]} 条，占全年近四成；
-    2026 年 12 月截至 8 日仅 {S26['bym'][12]/1e4:.2f} 亿、{S26['cm'][12]} 条，但全年早已提前"交卷"。
-    这意味着 2026 年的数字不是靠年末堆出来的，<b>真实压力比数字更均匀、也更持续</b>。
+    <div class="ins-t">压力从年底挪到了全年</div>
+    2025 年 12 月一个月就是 {S25['bym'][12]/1e4:.2f} 亿、{S25['cm'][12]} 条，占全年四成。
+    今年 12 月前八天只有 {S26['bym'][12]/1e4:.2f} 亿、{S26['cm'][12]} 条，但全年已经比去年多出五倍。
+    数字不是年底冲出来的，而是一整年持续在发生。
   </div>
 
-  <h2>三、从极少数巨头，到中间层集体承压</h2>
+  <h2>三、不大不小的案子，变多了</h2>
   <p class="lead">
-    金额分级是最能说明性质变化的一张图。2025 年 {S25['n']} 条有效公告中，<b>{T25['<1000万']} 条（{T25['<1000万']/S25['n']*100:.0f}%）在 1000 万元以下</b>，
-    亿元级只有 {yi25} 家，典型的"长尾 + 个别大案"结构；2026 年千万级（1000 万–1 亿）暴增至 <b>{T26['1000万-1亿']} 条</b>，
-    1–5 亿区间从 1 条增至 <b>{T26['1-5亿']} 条</b>，结构重心整体右移。
+    把钱按大小分档，性质的变化看得最清楚。2025 年 {S25['n']} 条有效公告里，<b>{T25['<1000万']} 条不到 1000 万元</b>，
+    占比 {T25['<1000万']/S25['n']*100:.0f}%，亿元级只有 {yi25} 家，是很典型的"小案子一大堆、大案子零星几个"。
+    2026 年小额案还在，但中间那段鼓起来了：1000 万到 1 亿从 {T25['1000万-1亿']} 条变成 <b>{T26['1000万-1亿']} 条</b>，
+    1 到 5 亿从 1 条变成 <b>{T26['1-5亿']} 条</b>。
   </p>
   <div class="card">{tier_chart()}<div class="cap">图 2｜补税金额分级结构（按公告条数占比）</div></div>
 
@@ -350,76 +350,75 @@ html = f"""<!DOCTYPE html>
     {''.join(f'<tr><td>{t}</td><td class="n">{T25.get(t,0)}</td><td class="n">{T25.get(t,0)/S25["n"]*100:.0f}%</td><td class="n hi">{T26.get(t,0)}</td><td class="n">{T26.get(t,0)/S26["n"]*100:.0f}%</td><td class="n up">{("+"+str(T26.get(t,0)-T25.get(t,0)) if T26.get(t,0)>=T25.get(t,0) else str(T26.get(t,0)-T25.get(t,0)))}</td></tr>' for t,_ in TIERS)}
   </table>
 
-  <h3>集中度反而降了，但风险没有变小</h3>
+  <h3>集中度降了，风险反而更散</h3>
   <p class="lead">
-    2025 年前 10 大案件合计 {S25['top10']:.2f} 亿，占全年 <b>{S25['top10']/S25['total']*100:.0f}%</b>——山东黄金、华菱钢铁两家就占了七成；
-    2026 年前 10 大案件 {S26['top10']:.2f} 亿，占比降至 <b>{S26['top10']/S26['total']*100:.0f}%</b>。
-    集中度下降不是风险变小，恰恰相反：<b>风险从"点"扩散到了"面"</b>。
+    2025 年前十笔合计 {S25['top10']:.2f} 亿，占全年 <b>{S25['top10']/S25['total']*100:.0f}%</b>，光山东黄金和华菱钢铁两家就占了七成。
+    2026 年前十笔 {S26['top10']:.2f} 亿，占比降到 <b>{S26['top10']/S26['total']*100:.0f}%</b>。
+    占比掉下来，不是因为大案变少了，而是中等规模的案子多了，分母被撑大。风险从几个点，摊成了一片。
   </p>
-  <div class="card">{top_chart()}<div class="cap">图 3｜2026 年单笔补税 TOP10（橙）与 2025 年 TOP3（灰）对照</div></div>
+  <div class="card">{top_chart()}<div class="cap">图 3｜2026 年单笔补税前十（橙色）与 2025 年前三（灰色）对照</div></div>
 
-  <h2>四、金额看资源省份，数量看经济大省</h2>
+  <h2>四、金额榜和数量榜，是两份不同的名单</h2>
   <p class="lead">
-    2025 年数据未标注属地，无法直接对比。2026 年的地域画像呈现出清晰的"两张皮"：
-    <b>金额榜</b>被内蒙古（{pv['内蒙古自治区']/1e4:.2f} 亿／{pc['内蒙古自治区']} 条）、湖南（{pv['湖南省']/1e4:.2f} 亿／{pc['湖南省']} 条）、
-    黑龙江（{pv['黑龙江省']/1e4:.2f} 亿／{pc['黑龙江省']} 条）三个资源型省份占据，靠的是伊泰B股、包钢股份、华菱钢铁、北大荒等单笔大案；
-    <b>数量榜</b>则由广东（{pc['广东省']} 条）、北京（{pc['北京市']} 条）、江苏（{pc['江苏省']} 条）、浙江（{pc['浙江省']} 条）领跑，
-    反映的是长三角、珠三角上市公司密度高、涉税事项复杂。
+    2025 年的数据没有标注属地，这一节只能看 2026 年。按金额排，前三名是内蒙古 {pv['内蒙古自治区']/1e4:.2f} 亿、湖南 {pv['湖南省']/1e4:.2f} 亿、
+    黑龙江 {pv['黑龙江省']/1e4:.2f} 亿，都是靠单笔大案撑着，比如伊泰B股、包钢股份、华菱钢铁、北大荒。
+    按条数排，前三名换成广东 {pc['广东省']} 条、北京 {pc['北京市']} 条、江苏 {pc['江苏省']} 条，浙江 {pc['浙江省']} 条紧随其后。
+    两份名单几乎没有重合。
   </p>
-  <div class="card">{prov_chart()}<div class="cap">图 4｜2026 年各省补税金额 TOP10（亿元）及公告条数</div></div>
+  <div class="card">{prov_chart()}<div class="cap">图 4｜2026 年各省补税金额前十（亿元）与对应的公告条数</div></div>
   <p class="lead">
-    值得注意的组合是<b>"条数多但金额小"</b>的广东（{pc['广东省']} 条／{pv['广东省']/1e4:.2f} 亿，均值 {pv['广东省']/pc['广东省']/1e4:.2f} 亿）与
-    <b>"条数少但金额大"</b>的黑龙江（{pc['黑龙江省']} 条／{pv['黑龙江省']/1e4:.2f} 亿，均值 {pv['黑龙江省']/pc['黑龙江省']/1e4:.2f} 亿）。
-    前者是常规自查补税的密集区，后者是单一重大案件的偶发结果——这也提醒我们：<b>看省份排名必须先分清是"面"还是"点"</b>。
+    广东 {pc['广东省']} 条、合计 {pv['广东省']/1e4:.2f} 亿，平均一条 {pv['广东省']/pc['广东省']/1e4:.2f} 亿；
+    黑龙江 {pc['黑龙江省']} 条、合计 {pv['黑龙江省']/1e4:.2f} 亿，平均一条 {pv['黑龙江省']/pc['黑龙江省']/1e4:.2f} 亿。
+    同样是省份排名，一个反映的是日常自查补缴有多密，一个是一两个大案的结果。看这类榜单，先要分清比的是面还是点。
   </p>
 
-  <h2>五、为什么一年之间变化这么大</h2>
+  <h2>五、变化不是一夜之间发生的</h2>
   <table>
-    <tr><th style="width:130px">驱动因素</th><th>2025 年</th><th>2026 年</th></tr>
-    <tr><td>征管工具</td><td>金税四期部分省份试点，数据比对能力初步显现</td><td class="hi">金税四期全面落地，"以数治税"实现六部门数据打通、近 10 年历史追溯</td></tr>
-    <tr><td>制度环境</td><td>政策过渡期，企业观望情绪浓</td><td class="hi">《增值税法》2026 年 1 月 1 日实施，税收法定原则强化，模糊地带收窄</td></tr>
-    <tr><td>执法协同</td><td>常规稽查为主，跨部门联动有限</td><td class="hi">八部门联合打击涉税违法犯罪机制常态化（2026 年 4 月推进会）</td></tr>
-    <tr><td>触发节点</td><td>年末集中披露（10–12 月占 {((S25['bym'][10]+S25['bym'][11]+S25['bym'][12])/1e4/S25['total']*100):.0f}%）</td><td class="hi">5 月底汇算清缴结束即集中爆发，6 月单月 {S26['bym'][6]/1e4:.1f} 亿</td></tr>
-    <tr><td>企业行为</td><td>被动应对稽查，个案处理</td><td class="hi">收到风险提示后主动自查补缴成为主流路径（可争取不处罚、分期缴纳）</td></tr>
+    <tr><th style="width:130px">变化的地方</th><th>2025 年</th><th>2026 年</th></tr>
+    <tr><td>征管工具</td><td>金税四期在部分省份试点，能拿来比对的数据还不多</td><td class="hi">金税四期全面推开，税务、银行、海关、社保等六部门数据打通，可以往前追十年</td></tr>
+    <tr><td>制度环境</td><td>政策还在过渡期，不少事没有定论，企业普遍在观望</td><td class="hi">《增值税法》2026 年 1 月 1 日施行，过去能模糊处理的地方变少了</td></tr>
+    <tr><td>执法协同</td><td>以常规稽查为主，跨部门联手的情况不多</td><td class="hi">八部门联合打击涉税违法的机制固定下来，2026 年 4 月开过推进会</td></tr>
+    <tr><td>触发节点</td><td>集中在 10 到 12 月披露，占全年 {((S25['bym'][10]+S25['bym'][11]+S25['bym'][12])/1e4/S25['total']*100):.0f}%</td><td class="hi">5 月底汇算清缴一结束就爆发，6 月单月 {S26['bym'][6]/1e4:.1f} 亿</td></tr>
+    <tr><td>企业行为</td><td>多半是被查出来才处理，一家一案</td><td class="hi">收到风险提示后主动自查补缴成了常见选择，可以争取不处罚、分期缴</td></tr>
   </table>
 
   <div class="insight">
-    <div class="ins-t">真正变的是征管能力，不是税务部门的态度</div>
-    与其说"税务部门突然变严"，不如说<b>征管能力跨过了临界点</b>。当发票、申报、银行流水、海关、社保数据可以自动交叉比对，
-    过去依赖"信息不对称"存在的税务安排（高新资质套用、优惠叠加、关联交易定价、发票链条）就同时失去了生存空间——
-    这解释了为什么 2026 年的案件既多、又散、且集中在"历史遗留的合规瑕疵"上。
+    <div class="ins-t">变的不是态度，是能力</div>
+    很多分析把这轮变化归到"税务部门变严了"，但更接近事实的说法是，查账这件事的成本变了。
+    发票、申报、银行流水、海关、社保这几套数据能自动对上之后，过去靠信息不对称才成立的安排，比如高新资质、优惠叠加、关联交易定价、发票链条，
+    同时失去了空间。这也是为什么今年的案子又多又散，而且大多翻的是几年前的老账。
   </div>
 
-  <h2>六、2026 年多出来的三件事</h2>
-  <h3>大案的性质换了，不再是重组交易，而是日常经营</h3>
+  <h2>六、今年才出现的三件事</h2>
+  <h3>大案不再是重组，而是日常经营里的老问题</h3>
   <p class="lead">
-    2025 年最大两笔（山东黄金 7.38 亿、华菱钢铁 6.57 亿）分别源于探矿权划转和环保税政策适用；
-    2026 年 TOP10 中，北大荒（农业税收优惠口径）、爱尔眼科（汇算清缴调整）、云南铜业（高新资格追溯）、包钢股份（房产税）等
-    多属<b>日常经营中的政策适用争议</b>，可复制性强，也更容易在同一行业蔓延。
+    2025 年最大的两笔，山东黄金 7.38 亿、华菱钢铁 6.57 亿，分别来自探矿权划转和环保税，都是重组或者政策切换时才会碰到的事。
+    2026 年前十里，北大荒是农业优惠的口径问题，爱尔眼科是汇算清缴调整，云南铜业是高新资格被追溯，包钢股份是房产税。
+    这些都不是特殊交易，而是日常经营里一直存在的模糊地带。模糊地带一旦被定性，同行业的其他公司就会被照着查一遍。
   </p>
-  <h3>风险大多是从子公司冒出来的</h3>
+  <h3>出事的多数是子公司</h3>
   <p class="lead">
-    2026 年 {S26['rows']} 条公告中，补税主体为子公司／下属企业的约 {sub_cnt['子公司']} 条（{sub_cnt['子公司']/S26['rows']*100:.0f}%），
-    华邦健康、恩捷股份等均出现<b>同一集团二次补税</b>。集团层面的税务管控"重母轻子"，是这轮风险暴露的共性缺口。
+    2026 年 {S26['rows']} 条公告里，补税主体是子公司或下属企业的约 {sub_cnt['子公司']} 条，占 {sub_cnt['子公司']/S26['rows']*100:.0f}%。
+    华邦健康、恩捷股份都出现了同一集团第二次补税。母公司层面的税务管理通常盯得紧，子公司往往松一档，这个缺口今年被集中翻了出来。
   </p>
-  <h3>有些公告其实是来澄清的，不是来认罚的</h3>
+  <h3>有几份公告是来澄清的，不是来认罚的</h3>
   <p class="lead">
-    2026 年有 3 条公告金额为 0（隆平高科行政复议胜诉无需补缴、上海电力属正常缴税、粤高速A 属代扣代缴），
-    说明市场对"补税"标签高度敏感，公司倾向于<b>主动澄清</b>——这本身也是舆论环境变化的一个信号。
+    有 3 条公告的金额是 0：隆平高科行政复议胜诉、不用补缴；上海电力是正常缴税；粤高速A 是代扣代缴。
+    这些公司发公告，不是因为要交钱，而是不想被贴上补税的标签。市场对这两个字有多敏感，从这件事上能看出来。
   </p>
 
-  <h2>七、2027 年怎么看</h2>
+  <h2>七、往后一年，几个比较有把握的判断</h2>
   <table>
-    <tr><th>判断</th><th>依据</th><th class="n">置信度</th></tr>
-    <tr><td>补税公告数量维持高位，不会快速回落</td><td>金税四期数据比对为常态化能力，非一次性运动；历史数据仍在持续比对中</td><td class="n"><span class="badge b1">高</span></td></tr>
-    <tr><td>单笔金额中位数继续上移</td><td>2025 年 626 万 → 2026 年 2,210 万，检查深度从"表面申报"转向"业务实质"</td><td class="n"><span class="badge b1">高</span></td></tr>
-    <tr><td>房地产、金融、跨境架构成为下一波重点</td><td>土增税清算、优惠套利、无形资产定价是尚未充分暴露的领域</td><td class="n"><span class="badge b2">中</span></td></tr>
-    <tr><td>行业性集中补税可能出现</td><td>同一政策口径（如农业优惠、高新资格）一旦定性，同行业公司将被批量比对</td><td class="n"><span class="badge b2">中</span></td></tr>
+    <tr><th>判断</th><th>依据</th><th class="n">把握</th></tr>
+    <tr><td>公告数量还会很多，不会很快回落</td><td>数据比对是长期能力，不是一次专项行动，前几年的账还在往回翻</td><td class="n"><span class="badge b1">高</span></td></tr>
+    <tr><td>单笔金额的中位数还会往上走</td><td>2025 年 626 万，2026 年 2,210 万，检查已经从看申报表转向看业务实质</td><td class="n"><span class="badge b1">高</span></td></tr>
+    <tr><td>房地产、金融、跨境架构可能是下一批</td><td>土增税清算、优惠套利、无形资产定价，这几块还没怎么翻过</td><td class="n"><span class="badge b2">中</span></td></tr>
+    <tr><td>同行业成批补税的情况会出现</td><td>一个口径定性之后，比如农业优惠、高新资格，同行业会被批量比对</td><td class="n"><span class="badge b2">中</span></td></tr>
   </table>
   <p class="lead" style="margin-top:18px">
-    对企业而言，2025 与 2026 的对比给出的最实用启示是：<b>补税已从"财务事件"变成"治理事件"</b>。
-    它同时冲击当期利润、历史报表、融资条件和市场信心——2026 年多家公司补税金额相当于其全年净利润的数倍。
-    把税务合规从"申报环节的事"前移到"业务设计环节的事"，是这两年数据最直接的成本教训。
+    对上市公司来说，这两年的对比说明补税已经不只是财务部的事。它会同时打到当期利润、历史报表、融资条件和股价上，
+    2026 年有好几家公司的补税金额是全年净利润的好几倍。真正的成本不在补缴那一刻，而在过去几年按什么口径做业务。
+    把税务问题从"申报的时候怎么填"，往前挪到"业务一开始怎么设计"，是这两年数据里最实用的一条。
   </p>
 
   <div class="disclaimer">
@@ -435,7 +434,7 @@ html = f"""<!DOCTYPE html>
 </div>
 
 <div class="footer">
-  2025 vs 2026 A股上市公司补税对比报告 · 生成日期 2026-12-08<br>
+  2025 与 2026 年 A 股上市公司补税公告对照 · 2026 年 12 月 8 日整理<br>
   数据截至 2026 年 12 月 8 日 ｜ 样本：2025 年 {S25['rows']} 条 + 2026 年 {S26['rows']} 条补税公告
 </div>
 
